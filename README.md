@@ -1,6 +1,6 @@
 # Better Tracking
 
-Track herbs and ore at once, and get a ping for every new node, rare and treasure on your minimap.
+Track herbs and ore at once, and get an alert for every new node, rare and treasure on your minimap.
 
 - Swaps Find Herbs and Find Minerals as you ride
 - Pings once for each new node
@@ -8,30 +8,29 @@ Track herbs and ore at once, and get a ping for every new node, rare and treasur
 
 ## Why use it
 
-- Both gathering tracks on one minimap. No more switching by hand between Herbalism and Mining.
-- Never ride past a node. Each node pings once, and a cluster pings once.
+- Herbs and ore on one minimap. No more switching tracking by hand.
+- Never ride past a node. Each new node or cluster pings once.
 - Quiet when it should be. Silent on flight paths, in combat and while dead.
 
 ## Features
 
 - Alerts by sound, a flash of the minimap edge, or both
-- Can also ping at spots GatherMate2 remembers
-- A minimap button shows what you track and why the swap waits
-- The swap waits in combat, in towns and instances, and while you stand still
-- Each swap costs a global cooldown
+- Optional alerts at spots GatherMate2 remembers
+- A minimap button that shows what you track and why the swap waits
+- Pause alerts at any time with a right-click on the minimap button
 
 ## Quick start
 
 1. Turn on Find Herbs or Find Minerals
-2. Hover a tracked blip near the minimap edge once, until chat says "Ready. Minimap alerts are on."
-3. With Herbalism and Mining, middle-click the minimap button or type `/tra swap` to start swapping
+2. Hover a tracked dot near the minimap edge once, until chat says "Ready. Minimap alerts are on."
+3. With Herbalism and Mining, middle-click the minimap button to start swapping
 4. Ride through a gathering area. Each new node pings once
+5. Left-click the minimap button or type `/tra` for the settings
 
-## Minimap button and commands
+## Good to know
 
-- Left-click or `/tra`: settings
-- Middle-click or `/tra swap`: start swapping
-- Right-click: pause alerts
+- Each swap costs a global cooldown
+- The swap waits in combat, in towns and instances, and while you stand still
 - `/tra status` says whether alerts are on and why the swap waits
 - `/tra test` plays the alert
 - `/tra minimap` hides or shows the minimap button
