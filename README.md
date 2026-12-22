@@ -1,5 +1,3 @@
-<img src="https://raw.githubusercontent.com/miyankooo/BetterTracking/main/.github/icon.png" width="64" height="64" alt="">
-
 # Better Tracking
 
 Track herbs and ore at once, and get a ping for every new node, rare and treasure on your minimap.
