@@ -3,45 +3,59 @@ local _, ns = ...
 -- Matches the toc IconTexture.
 local ICON = "Interface\\Icons\\inv_10_dungeonjewelry_explorer_trinket_1compass_color1"
 
-local setMinimapShown
+local HELP = "Left-click the minimap button or type /ts to turn the swap on or off. Right-click it to pick the "
+  .. "tracking spells. Type /ts minimap to hide or show the button."
+
+-- The spells this character knows, each with the game's own spell tooltip, then the interval.
+local function FillMenu(_, root)
+  root:CreateTitle("Swap Between")
+  local spells = ns.ReadTracking()
+  if #spells == 0 then root:CreateTitle("No tracking spells known", GRAY_FONT_COLOR) end
+  for _, info in ipairs(spells) do
+    root:CreateCheckbox(info.name,
+      function() return ns.db.ticked[info.key] == true end,
+      function() ns.db.ticked[info.key] = not ns.db.ticked[info.key] or nil end
+    ):SetTooltip(function(tooltip) tooltip:SetSpellByID(info.spellID) end)
+  end
+
+  root:CreateDivider()
+  root:CreateTitle("Swap Every")
+  for _, seconds in ipairs({ 2, 4 }) do
+    root:CreateRadio(seconds .. " Seconds",
+      function() return ns.db.interval == seconds end,
+      function() ns.db.interval = seconds end
+    ):SetTooltip(function(tooltip) GameTooltip_AddNormalLine(tooltip, "Each swap costs a global cooldown.") end)
+  end
+end
+
+-- The addon menu closes every open menu after its click, so this one opens a frame later.
+local function OnClick(_, button)
+  if button == "RightButton" then
+    RunNextFrame(function() MenuUtil.CreateContextMenu(nil, FillMenu) end)
+  else
+    ns.ToggleSwap()
+  end
+end
 
 local function FillTooltip(tooltip)
+  GameTooltip_SetTitle(tooltip, ns.title)
   GameTooltip_AddHighlightLine(tooltip, ns.StatusText())
-  GameTooltip_AddInstructionLine(tooltip, "Left-click to open the settings.")
-  GameTooltip_AddInstructionLine(tooltip, "Right-click to turn the swap on or off.")
+  GameTooltip_AddInstructionLine(tooltip, "Left-click to turn the swap on or off.")
+  GameTooltip_AddInstructionLine(tooltip, "Right-click to pick the tracking spells.")
 end
 
-local function OnClick(button)
-  if button == "RightButton" then ns.ToggleSwap() else ns.OpenSettings() end
-end
-
--- One launcher for the minimap button and the addon menu entry, so both share click and tooltip.
-local function CreateLauncher(icon, db, onClick, fillTooltip)
+-- One launcher draws the minimap button and the addon menu entry. Its icon is the active tracking.
+ns.OnSettingsLoaded(function()
   local LDBIcon = LibStub("LibDBIcon-1.0")
-  local object = LibStub("LibDataBroker-1.1"):NewDataObject(ns.title, {
+  local launcher = LibStub("LibDataBroker-1.1"):NewDataObject(ns.title, {
     type = "launcher",
     text = ns.title,
-    icon = icon,
-    OnClick = function(_, button) onClick(button) end,
-    OnTooltipShow = function(tooltip)
-      GameTooltip_SetTitle(tooltip, ns.title)
-      fillTooltip(tooltip)
-    end,
+    icon = ICON,
+    OnClick = OnClick,
+    OnTooltipShow = FillTooltip,
   })
-  LDBIcon:Register(ns.title, object, db)
+  LDBIcon:Register(ns.title, launcher, ns.db.minimap)
   LDBIcon:AddButtonToCompartment(ns.title)
-
-  -- Hides only the minimap button. The addon menu entry stays.
-  return function(shown)
-    db.hide = not shown
-    if shown then LDBIcon:Show(ns.title) else LDBIcon:Hide(ns.title) end
-  end, object
-end
-
--- The icon is the active tracking, so it alternates while the swap runs.
-ns.OnSettingsLoaded(function()
-  local launcher
-  setMinimapShown, launcher = CreateLauncher(ICON, ns.db.minimap, OnClick, FillTooltip)
 
   local events = CreateFrame("Frame")
   events:RegisterEvent("PLAYER_ENTERING_WORLD")
@@ -53,8 +67,29 @@ ns.OnSettingsLoaded(function()
   end)
 end)
 
-function ns.ToggleMinimap()
-  local show = ns.db.minimap.hide
-  setMinimapShown(show)
-  if not show then ns.Print("Minimap button hidden. Type /ts minimap to show it again.") end
+local function ToggleMinimapButton()
+  local LDBIcon, minimap = LibStub("LibDBIcon-1.0"), ns.db.minimap
+  minimap.hide = not minimap.hide
+  if minimap.hide then
+    LDBIcon:Hide(ns.title)
+    ns.Print("Minimap button hidden. Type /ts minimap to show it again.")
+  else
+    LDBIcon:Show(ns.title)
+  end
 end
+
+SLASH_TRACKINGSWAP1, SLASH_TRACKINGSWAP2 = "/trackingswap", "/ts"
+function SlashCmdList.TRACKINGSWAP(input)
+  local command = strlower(strtrim(input))
+  if command == "" then
+    ns.ToggleSwap()
+  elseif command == "minimap" then
+    ToggleMinimapButton()
+  else
+    ns.Print(HELP)
+  end
+end
+
+EventUtil.ContinueOnPlayerLogin(function()
+  if ns.firstRun then ns.Print(HELP) end
+end)

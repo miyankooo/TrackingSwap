@@ -6,7 +6,7 @@ local TICK = 0.5
 local TAKE_TIME = 1.5
 local MISSES_TO_BLOCK = 2
 
-local NEEDS_SPELLS = "needs two ticked tracking spells this character knows"
+local NEEDS_SPELLS = "right-click to tick two tracking spells"
 local ON_COOLDOWN = "on cooldown"
 
 -- Blizzard's popup for ADDON_ACTION_FORBIDDEN offers to disable the addon as its first button.
@@ -215,14 +215,13 @@ end
 function ns.ToggleSwap()
   ns.db.enabled = not ns.db.enabled
   ns.ApplySwap()
-  ns.RefreshSettings()
 
   if not ns.db.enabled then
     ns.Print("Swap off.")
   elseif blocked then
     ns.Print("Swap stays off until you type /reload, because Blizzard blocks it.")
   elseif Plan() == NEEDS_SPELLS then
-    ns.Print("Swap " .. NEEDS_SPELLS .. ". Tick them in the settings.")
+    ns.Print("Swap on. Right-click the minimap button and tick two tracking spells.")
   else
     ns.Print("Swap on.")
   end

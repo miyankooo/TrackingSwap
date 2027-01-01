@@ -3,7 +3,7 @@ local addonName, ns = ...
 ns.title = C_AddOns.GetAddOnMetadata(addonName, "Title")
 
 -- Off by default, since each swap casts a spell and costs a global cooldown.
-ns.defaults = {
+local DEFAULTS = {
   enabled = false,
   interval = 4,
   ticked = { herb = true, ore = true },
@@ -28,18 +28,12 @@ function ns.CanAccess(value)
   return ok and accessible == true
 end
 
--- Copies tables, so a saved table never aliases its default.
-function ns.DefaultValue(key)
-  local value = ns.defaults[key]
-  return type(value) == "table" and CopyTable(value) or value
-end
-
 EventUtil.ContinueOnAddOnLoaded(addonName, function()
   ns.firstRun = TrackingSwapDB == nil
   TrackingSwapDB = TrackingSwapDB or {}
   ns.db = TrackingSwapDB
-  for key in pairs(ns.defaults) do
-    if ns.db[key] == nil then ns.db[key] = ns.DefaultValue(key) end
+  for key, default in pairs(DEFAULTS) do
+    if ns.db[key] == nil then ns.db[key] = default end
   end
   for _, callback in ipairs(loadedCallbacks) do callback() end
 end)
