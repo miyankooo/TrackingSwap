@@ -1,5 +1,19 @@
 # Changelog
 
+## [2.1.0](https://github.com/miyankooo/TrackingSwap/compare/v2.0.0...v2.1.0) (2027-01-01)
+
+
+### Features
+
+* the minimap button glows while the swap is on, instead of a chat line on every click ([652eb79](https://github.com/miyankooo/TrackingSwap/commit/652eb79c68676a23b632daef89ef3024c96429f3))
+* the right-click menu chooses between swapping while moving or always, and can allow rested areas ([652eb79](https://github.com/miyankooo/TrackingSwap/commit/652eb79c68676a23b632daef89ef3024c96429f3))
+* the swap also runs in battlegrounds, dungeons, raids and arenas ([652eb79](https://github.com/miyankooo/TrackingSwap/commit/652eb79c68676a23b632daef89ef3024c96429f3))
+
+
+### Bug Fixes
+
+* the swap no longer stops while a tracking you did not tick is on ([652eb79](https://github.com/miyankooo/TrackingSwap/commit/652eb79c68676a23b632daef89ef3024c96429f3))
+
 ## [2.0.0](https://github.com/miyankooo/TrackingSwap/compare/v1.0.0...v2.0.0) (2027-01-01)
 
 
