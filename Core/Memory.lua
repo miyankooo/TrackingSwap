@@ -18,6 +18,7 @@ local function IsSameNode(node, source, key, name, x, y, tolerance)
   if dx * dx + dy * dy > tolerance * tolerance then return false end
 
   if node.source == source then return node.key == key end
+  if not (node.name and name) then return true end
   return node.name == name
 end
 

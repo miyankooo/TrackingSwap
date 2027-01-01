@@ -22,7 +22,7 @@ Track herbs and ore at once, and get an alert for every new node, rare and treas
 ## Quick start
 
 1. Turn on Find Herbs or Find Minerals
-2. Hover a tracked dot near the minimap edge once, until chat says "Ready. Minimap alerts are on."
+2. Hover a tracked dot near the minimap edge, then move your cursor off the minimap and stand still until chat says minimap alerts are on
 3. With Herbalism and Mining, middle-click the minimap button to start swapping
 4. Ride through a gathering area. Each new node pings once
 5. Left-click the minimap button or type `/tra` for the settings

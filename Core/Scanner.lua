@@ -56,15 +56,15 @@ local function RememberKey(key)
 end
 
 local function Consider(data, dx, dy, silent)
-  if not IsWanted(data) then return end
+  if not ns.HasBlip(data) or not IsWanted(data) then return end
 
+  -- Forever 1.60.1 may return blip names as secrets, so fall back to tracking name and world-position dedup.
   local name = ns.BlipName(data)
-  if not name then return end
-
-  -- A guid is an exact identity, so it tells apart two nodes of one kind when the blip tooltip happens to
-  -- carry one. A secret guid cannot be a key, so the name stands in.
+  local _, active = ns.ReadTracking()
+  local fallback = active and active.name or "Minimap node"
   local guid = data.guid
-  local key = guid and ns.CanAccess(guid) and guid or name
+  local key = (guid and ns.CanAccess(guid) and guid) or name or fallback
+  local label = name or fallback
 
   local isNew
   local x, y = ns.WorldFromOffset(dx, dy)
@@ -74,7 +74,7 @@ local function Consider(data, dx, dy, silent)
     isNew = RememberKey(key)
   end
 
-  if isNew and not silent then ns.Alert(name) end
+  if isNew and not silent then ns.Alert(label) end
 end
 
 -- Positioned nodes age out in the shared memory, so only the keys kept here need pruning.
@@ -128,7 +128,8 @@ local function TryCalibrate()
 end
 
 function ns.CalibrateNow()
-  local ok, detail = ns.CalibrateFromCursor()
+  local ok, detail = ns.CalibrateFromCursor(true)
+  if detail == "pending" then return end
   ns.Print(ok and READY or detail)
 end
 
@@ -145,15 +146,18 @@ function ns.ProbeNow()
     if data then
       hits = hits + 1
       if IsWanted(data) then wanted = wanted + 1 end
-      local name = ns.BlipName(data)
+      local name = ns.BlipName(data) or "secret"
       if #names < 3 and not tContains(names, name) then names[#names + 1] = name end
     end
   end
 
   local _, active = ns.ReadTracking()
   local tracking = trackingOn and "yes" or active and "no, but the game says yes" or "no"
-  ns.Print(("Probe: %d of %d points hit a blip, %d pass the filter (%s). Tracking on: %s. Moving: %s."):format(
-    hits, #points, wanted, #names > 0 and table.concat(names, ", ") or NONE, tracking, ns.IsMoving() and YES or NO))
+
+  -- We save the line too because chat cannot be copied, so it can be read from the saved variables after a /reload.
+  ns.db.probeLog = ("Probe: %d of %d points hit a blip, %d pass the filter (%s). Tracking on: %s. Moving: %s."):format(
+    hits, #points, wanted, #names > 0 and table.concat(names, ", ") or NONE, tracking, ns.IsMoving() and YES or NO)
+  ns.Print(ns.db.probeLog)
 end
 
 local function OnUpdate(_, elapsed)

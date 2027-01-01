@@ -50,18 +50,11 @@ function ns.Print(message)
   print(NORMAL_FONT_COLOR:WrapTextInColorCode("[" .. ns.title .. "]") .. ": " .. message)
 end
 
--- issecretvalue does not take nil (Nilable = false), which is never secret.
-local function CheckSecret(value)
-  if value == nil then return false end
-  return issecretvalue(value)
-end
-
--- Restricted content can hand values out as secrets, which break comparisons and table keys. issecretvalue
--- is declared SecretArguments "AllowedWhenUntainted", and even comparing a secret with nil may raise, so
--- both run under pcall, where a raise can only mean secret.
+-- Guard values that may be secret using canaccessvalue under pcall since nil and secrets raise.
 function ns.CanAccess(value)
-  local ok, secret = pcall(CheckSecret, value)
-  return ok and not secret
+  if type(value) == "nil" then return true end
+  local ok, accessible = pcall(canaccessvalue, value)
+  return ok and accessible == true
 end
 
 -- Speed is secret where unit stats are restricted, and a secret cannot be compared, so an unknown speed
