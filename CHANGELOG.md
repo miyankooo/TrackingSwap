@@ -1,5 +1,18 @@
 # Changelog
 
+## [2.0.0](https://github.com/miyankooo/TrackingSwap/compare/v1.0.0...v2.0.0) (2027-01-01)
+
+
+### ⚠ BREAKING CHANGES
+
+* The addon folder is now TrackingSwap and the commands are /trackingswap and /ts. Settings start fresh. Restart the game after the update.
+
+### Features
+
+* Better Tracking is now Tracking Swap ([d0761e5](https://github.com/miyankooo/TrackingSwap/commit/d0761e58b347ae70da302e1ddb6bd15d3e59cd48))
+* left-click the minimap button to turn the swap on or off, right-click it to pick the tracking spells ([9f148ac](https://github.com/miyankooo/TrackingSwap/commit/9f148ac2dd35c3524919d5c857d299463649c20b))
+* the swap casts any ticked tracking spells in turn, hunter tracking included ([f9c9ba6](https://github.com/miyankooo/TrackingSwap/commit/f9c9ba6e180c1527acd65e3067cbaad8be4a35db))
+
 ## 1.0.0 (2026-11-13)
 
 
