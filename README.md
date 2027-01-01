@@ -2,7 +2,7 @@
 
 Track herbs and ore at once, and get an alert for every new node, rare and treasure on your minimap.
 
-- Swaps Find Herbs and Find Minerals as you ride
+- Swaps Find Herbs and Find Minerals, hunter tracking or any tracking you tick as you ride
 - Pings once for each new node
 - Flags rares, treasures and GatherMate2 spots
 
