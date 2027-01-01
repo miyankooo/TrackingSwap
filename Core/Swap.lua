@@ -6,7 +6,6 @@ local TICK = 0.5
 local TAKE_TIME = 1.5
 local MISSES_TO_BLOCK = 2
 
-local NEEDS_SPELLS = "right-click to tick two tracking spells"
 local ON_COOLDOWN = "on cooldown"
 
 -- Blizzard's popup for ADDON_ACTION_FORBIDDEN offers to disable the addon as its first button.
@@ -89,16 +88,14 @@ local function OnCooldown(spellID)
   return cooldown and cooldown.isActive
 end
 
-local function WaitReason(ticked, active, target, startsMoving)
+local function WaitReason(ticked, target, startsMoving)
   if blocked then return "Blizzard blocks it until you type /reload" end
-  if #ticked < 2 then return NEEDS_SPELLS end
-  if active and not ns.db.ticked[active.key] then return "another tracking is on" end
+  if #ticked < 2 then return "right-click to tick two tracking spells" end
   if InCombatLockdown() or UnitAffectingCombat("player") then return "in combat" end
   if UnitIsDeadOrGhost("player") then return "dead or a ghost" end
   if UnitOnTaxi("player") then return "on a flight" end
-  if IsInInstance() then return "in an instance" end
-  if IsResting() then return "resting in a town or inn" end
-  if not startsMoving and not IsPlayerMoving() then return "standing still" end
+  if not ns.db.restedAreas and IsResting() then return "in a rested area" end
+  if ns.db.movingOnly and not startsMoving and not IsPlayerMoving() then return "standing still" end
   if IsCasting() then return "casting" end
   if LootFrame:IsShown() then return "looting" end
   -- A pull should never start on a global cooldown the swap spent.
@@ -110,7 +107,7 @@ local function Plan(startsMoving)
   local spells, active = ns.ReadTracking()
   local ticked = TickedSpells(spells)
   local target = NextSpell(ticked, active)
-  return WaitReason(ticked, active, target, startsMoving), target
+  return WaitReason(ticked, target, startsMoving), target
 end
 
 -- Every swap starts a global cooldown, so a cooldown reads as running, not as waiting.
@@ -215,16 +212,7 @@ end
 function ns.ToggleSwap()
   ns.db.enabled = not ns.db.enabled
   ns.ApplySwap()
-
-  if not ns.db.enabled then
-    ns.Print("Swap off.")
-  elseif blocked then
-    ns.Print("Swap stays off until you type /reload, because Blizzard blocks it.")
-  elseif Plan() == NEEDS_SPELLS then
-    ns.Print("Swap on. Right-click the minimap button and tick two tracking spells.")
-  else
-    ns.Print("Swap on.")
-  end
+  ns.RefreshButton()
 end
 
 ns.OnSettingsLoaded(ns.ApplySwap)

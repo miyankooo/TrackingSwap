@@ -6,6 +6,8 @@ ns.title = C_AddOns.GetAddOnMetadata(addonName, "Title")
 local DEFAULTS = {
   enabled = false,
   interval = 4,
+  movingOnly = true,
+  restedAreas = false,
   ticked = { herb = true, ore = true },
   minimap = { hide = false },
 }
