@@ -1,4 +1,4 @@
-package-as: BetterTracking
+package-as: TrackingSwap
 
 manual-changelog:
   filename: CHANGELOG.md
@@ -6,6 +6,3 @@ manual-changelog:
 
 ignore:
   - release-please-config.json
-
-optional-dependencies:
-  - gathermate2

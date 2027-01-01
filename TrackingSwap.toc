@@ -1,0 +1,20 @@
+## Interface: 16001
+## Title: Tracking Swap
+## Notes: Swaps your tracking spells as you move, such as Find Herbs and Find Minerals.
+## Author: miyanko
+## Version: @project-version@
+## Category: Map
+## IconTexture: Interface\Icons\inv_10_dungeonjewelry_explorer_trinket_1compass_color1
+## X-Curse-Project-ID: 1785962
+## SavedVariables: TrackingSwapDB
+
+Libs\LibStub\LibStub.lua
+Libs\CallbackHandler-1.0\CallbackHandler-1.0.lua
+Libs\LibDataBroker-1.1\LibDataBroker-1.1.lua
+Libs\LibDBIcon-1.0\LibDBIcon-1.0.lua
+
+Core\Config.lua
+Core\Swap.lua
+UI\Options.lua
+UI\Launcher.lua
+UI\Welcome.lua
