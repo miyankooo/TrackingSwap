@@ -13,10 +13,8 @@ local SLIDER_WIDTH, SLIDER_Y = 250, 3
 local NEEDS_GATHERMATE = "Needs GatherMate2 installed and enabled."
 local TIP_TEXT = "Turn on Swap Herbs and Minerals to see herb and ore nodes on the minimap at once."
 
-local INTRO = "Swaps Find Herbs and Find Minerals while you move, so the minimap shows both, and pings once for "
-  .. "each new node, rare or treasure that shows up on it. Each swap costs a global cooldown.\n\n"
-  .. "Minimap alerts start once a tracking spell is on and you hover a blip near the minimap edge. The tracking "
-  .. "menu, the minimap and its blips stay the game's own."
+local INTRO = "Shows herb and ore nodes on the minimap at once and pings for each new node, rare or treasure. "
+  .. "Hover a setting to see how it works."
 
 -- Every row with its saved key, control and refresh, in page order. Defaults restores exactly these keys, so the
 -- calibration, the pause and the minimap button position stay as they are.
@@ -81,8 +79,15 @@ local function BuildPanel(introText, restoreDefaults)
   panel.intro = CreateText(panel, GameFontHighlight)
   panel.intro:SetPoint("TOPLEFT", LABEL_X, INTRO_Y)
   panel.intro:SetPoint("TOPRIGHT", -LABEL_X, INTRO_Y)
+  panel.intro:SetSpacing(4)
   panel.intro:SetText(introText)
   return panel
+end
+
+-- Blizzard's row highlight while the row or its control is hovered. A checkbox brings its own.
+local function HighlightRow(row, hovered)
+  hovered:HookScript("OnEnter", function() row.highlight:Show() end)
+  hovered:HookScript("OnLeave", function() row.highlight:Hide() end)
 end
 
 -- One row below the intro, its label in GameFontNormal from x 37 to the row's centre less 85. Its control starts at
@@ -95,6 +100,13 @@ local function AddRow(panel, index, label, fillTooltip)
   row:SetPoint("TOPRIGHT", panel.intro, "BOTTOMRIGHT", LABEL_X, y)
   row:EnableMouse(true)
   AttachTooltip(row, fillTooltip)
+  -- HoverBackgroundTemplate's own colour and edges (Blizzard_SettingControls.xml:4-10).
+  row.highlight = row:CreateTexture(nil, "BACKGROUND")
+  row.highlight:SetColorTexture(1, 1, 1, 0.1)
+  row.highlight:SetPoint("TOPLEFT", -10, 0)
+  row.highlight:SetPoint("BOTTOMRIGHT", -5, 0)
+  row.highlight:Hide()
+  HighlightRow(row, row)
   local text = CreateText(row, GameFontNormal)
   text:SetPoint("LEFT", LABEL_X, 0)
   text:SetPoint("RIGHT", row, "CENTER", -85, 0)
@@ -222,6 +234,7 @@ local function AddDropdownRow(panel, spec)
     GameTooltip:Show()
   end)
   dropdown:HookScript("OnLeave", GameTooltip_Hide)
+  HighlightRow(row, dropdown)
   if spec.selectionText then dropdown:SetSelectionText(spec.selectionText) end
   dropdown:SetupMenu(spec.setup)
   AddControl(row, spec.key, dropdown, function() dropdown:GenerateMenu() end, spec.isEnabled, spec.indented)
@@ -262,6 +275,7 @@ local function AddSliderRow(panel, spec)
     GameTooltip:Show()
   end)
   slider.Slider:HookScript("OnLeave", GameTooltip_Hide)
+  HighlightRow(row, slider.Slider)
   AddControl(row, spec.key, slider, function() slider:SetValue(ns.db[spec.key]) end, spec.isEnabled, spec.indented)
 end
 
@@ -340,7 +354,7 @@ local function BuildBlipRows(panel)
     key = "blips",
     label = "Alert on Minimap Nodes",
     help = "Scans the minimap for tracked blips, such as Find Herbs or Find Minerals, while you move and pings when"
-      .. " a new one appears.",
+      .. " a new one appears. It starts once a tracking spell is on and you hover a blip near the minimap edge.",
   })
   AddCheckboxRow(panel, {
     key = "objectsOnly",
