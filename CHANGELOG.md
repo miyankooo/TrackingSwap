@@ -1,5 +1,25 @@
 # Changelog
 
+## [2.0.0](https://github.com/miyankooo/TrackingSwap/compare/v1.0.0...v2.0.0) (2027-01-01)
+
+
+### ⚠ BREAKING CHANGES
+
+* The addon folder is now TrackingSwap and the commands are /trackingswap and /ts. Settings start fresh. Restart the game after the update.
+
+### Features
+
+* Better Tracking is now Tracking Swap ([d0761e5](https://github.com/miyankooo/TrackingSwap/commit/d0761e58b347ae70da302e1ddb6bd15d3e59cd48))
+* left-click the minimap button to turn the swap on or off, right-click it to pick the tracking spells ([9f148ac](https://github.com/miyankooo/TrackingSwap/commit/9f148ac2dd35c3524919d5c857d299463649c20b))
+* the settings light up on hover and have a shorter intro, with the details in each tooltip ([7c1921c](https://github.com/miyankooo/TrackingSwap/commit/7c1921c9df79622b63d671ea34a9187ea8bb77e4))
+* the swap casts any ticked tracking spells in turn, hunter tracking included ([f9c9ba6](https://github.com/miyankooo/TrackingSwap/commit/f9c9ba6e180c1527acd65e3067cbaad8be4a35db))
+* the swap casts any ticked tracking spells in turn, hunter tracking included ([b604633](https://github.com/miyankooo/TrackingSwap/commit/b604633062dedb57972fb71fed439a989e8efbe6))
+
+
+### Bug Fixes
+
+* minimap alerts also read dots whose name the game hides, and calibration checks itself once the cursor leaves the minimap ([b07ff91](https://github.com/miyankooo/TrackingSwap/commit/b07ff9188824397c670d31f259d8f40ac06c4ef7))
+
 ## 1.0.0 (2026-11-13)
 
 
